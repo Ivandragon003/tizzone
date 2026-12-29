@@ -161,7 +161,7 @@ export async function creaScena(canvas, { fermo = false, avanza = () => {} } = {
   tagli[corrente].visible = true;
   const A = {}, tp = new THREE.Vector3(), tt = new THREE.Vector3();
   function posa(v) { const i = clamp(Math.floor(v), 0, ORDINE.length - 2), k = liscio(clamp(v - i, 0, 1)), a = set[ORDINE[i]], b = set[ORDINE[i + 1]]; tp.fromArray(a.p).lerp(new THREE.Vector3().fromArray(b.p), k); tt.fromArray(a.t).lerp(new THREE.Vector3().fromArray(b.t), k); for (const q of ['alza', 'gira', 'sx', 'sy']) A[q] = lerp(a[q], b[q], k); }
-  function misura() { W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; set = W < 820 ? POSE.tel : POSE.pc; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); comp.setPixelRatio(dpr); comp.setSize(W, H); bloom.setSize(W * dpr / 2, H * dpr / 2); uPx.value = H * dpr; camera.aspect = W / H; camera.fov = 36; sporco = true; }
+  function misura() { W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; set = W < 820 ? POSE.tel : POSE.pc; scene.fog.near = W < 820 ? 13 : 7; scene.fog.far = W < 820 ? 22 : 15; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); comp.setPixelRatio(dpr); comp.setSize(W, H); bloom.setSize(W * dpr / 2, H * dpr / 2); uPx.value = H * dpr; camera.aspect = W / H; camera.fov = 36; sporco = true; }
   let sporco = true, prima = 0, somma = 0, conta = 0;
   function disegna(dt) {
     tempo.value += fermo ? 0 : dt; const T = tempo.value; Pv = fermo ? P : lerp(Pv, P, 1 - Math.exp(-dt * 6)); posa(Pv);
