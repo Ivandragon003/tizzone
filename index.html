@@ -3,125 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tizzone, braceria con griglia a vista</title>
-<meta name="description" content="Tagli, cotture e prenotazione. Sito dimostrativo: la braceria è inventata.">
+<title>Tizzone, braceria a Napoli</title>
+<meta name="description" content="Carne alla brace di legna, solo la sera.">
 <meta name="theme-color" content="#0b0705">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Tizzone, braceria con griglia a vista">
-<meta property="og:description" content="Scegli il taglio e la cottura. Sito dimostrativo.">
+<meta property="og:title" content="Tizzone, braceria a Napoli">
+<meta property="og:description" content="Carne alla brace di legna, solo la sera.">
 <meta property="og:image" content="foto/tomahawk-m.webp">
 <link rel="icon" href="img/icona.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="salta" href="#carta">Vai alla carta</a>
+<a class="salta" href="#menu">Vai al menu</a>
 <header class="testata">
-  <a class="marchio" href="#apertura">Tizzone</a>
+  <a class="marchio" href="#inizio">Tizzone</a>
   <button class="apri-nav" type="button" aria-expanded="false" aria-controls="nav">Naviga</button>
-  <nav id="nav" aria-label="Principale">
-    <a href="#tagli">Tagli</a><a href="#cottura">Cottura</a><a href="#quanta">Quanta ne serve</a><a href="#carta">Carta</a><a class="nav-prenota" href="#prenota">Prenota</a>
-  </nav>
+  <nav id="nav" aria-label="Principale"><a href="#carne">La carne</a><a href="#menu">Menu</a><a href="#locale">Il locale</a><a href="#dove">Dove siamo</a><a class="nav-prenota" href="#prenota">Prenota</a></nav>
 </header>
-
 <main>
-<section class="scena apertura" id="apertura" aria-labelledby="t1">
+<section class="scena apertura" id="inizio" aria-labelledby="t1">
   <video class="fondo" autoplay muted loop playsinline poster="foto/apertura.webp" aria-hidden="true" data-video><source src="video/apertura.mp4" type="video/mp4"></video>
-  <div class="testo">
-    <h1 id="t1">Bistecche su brace di&nbsp;quercia</h1>
-    <p>Scegli il taglio al banco, lo pesiamo davanti a te e va sul fuoco.</p>
-    <a class="bottone" href="#tagli">Guarda i tagli</a>
-  </div>
+  <div class="testo"><h1 id="t1">Carne, legna e&nbsp;brace</h1><p>Braceria a Napoli, aperta la sera.</p><div class="azioni"><a class="bottone" href="#prenota">Prenota un tavolo</a><a class="bottone chiaro" href="#carne">Guarda la carne</a></div></div>
+  <button class="ferma" type="button" id="ferma">Ferma il video</button>
 </section>
 
-<section class="scena tagli" id="tagli" aria-labelledby="t3">
-  <div class="fondo" aria-hidden="true"><picture><source id="fermo-tel" media="(max-width: 819px)" srcset="foto/tomahawk-v-m.webp"><img id="fermo" src="foto/tomahawk.webp" alt="" loading="lazy"></picture><canvas id="fuoco"></canvas></div>
-  <div class="testo">
-    <h2 id="t3" class="nascosto">I tagli</h2>
-    <div class="scelta" role="radiogroup" aria-label="Taglio" id="scelta"></div>
-    <div class="scheda" aria-live="polite"><p id="taglio-testo"></p><p class="prezzo" id="taglio-prezzo"></p><p id="taglio-dati"></p></div>
-  </div>
+<section class="scena carne" id="carne" aria-labelledby="t2">
+  <div class="fondo" aria-hidden="true"><picture><source id="fermo-tel" media="(max-width: 819px)" srcset="foto/tomahawk-v-m.webp"><img id="fermo" src="foto/tomahawk.webp" alt="" width="1920" height="1080" loading="lazy"></picture><canvas id="fuoco"></canvas></div>
+  <div class="testo"><h2 id="t2">La carne</h2><div class="scelta" role="radiogroup" aria-labelledby="t2" id="scelta"></div><div class="scheda" aria-live="polite"><p id="taglio-testo"></p><p class="prezzo" id="taglio-prezzo"></p></div></div>
 </section>
 
-<section class="scena brace" id="brace" aria-labelledby="t2">
-  <video class="fondo" muted loop playsinline preload="none" aria-hidden="true" data-video><source src="video/brace.mp4" type="video/mp4"></video>
-  <div class="testo">
-    <h2 id="t2">Si cuoce quando la fiamma è finita</h2>
-    <p>La quercia brucia dalle cinque del pomeriggio. Alle otto resta la brace: è quella che fa la crosta senza bruciare il grasso.</p>
-  </div>
+<section class="storia" aria-labelledby="t3">
+  <img src="foto/griglia.webp" srcset="foto/griglia-m.webp 1000w, foto/griglia.webp 1920w" sizes="(max-width: 819px) 100vw, 50vw" alt="Bistecche che fumano sulla griglia" width="1920" height="2400" loading="lazy">
+  <div><h2 id="t3">Il fuoco lo accende Peppe, alle cinque</h2><p>Peppe Esposito ha fatto il macellaio per vent’anni, poi ha comprato una griglia. Sceglie i pezzi, li lascia frollare un mese e li cuoce solo sulla brace di quercia.</p></div>
 </section>
 
-<section class="cottura" id="cottura" aria-labelledby="t4">
-  <div class="fetta"><img src="foto/cottura-media.webp" alt="Tomahawk tagliato a fette su un tagliere di legno" width="1600" height="1200" loading="lazy"><img id="c-sangue" src="foto/cottura-sangue.webp" alt="" width="1600" height="1200" loading="lazy"><img id="c-ben" src="foto/cottura-ben.webp" alt="" width="1600" height="1200" loading="lazy"></div>
-  <div class="testo">
-    <h2 id="t4">Come la vuoi dentro?</h2>
-    <p class="gradi"><output id="gradi" for="cuore">56°</output> <span id="cottura-nome">Media al sangue</span></p>
-    <label for="cuore">Temperatura al cuore</label>
-    <input id="cuore" type="range" min="46" max="72" step="1" value="56">
-    <p id="cottura-testo"></p>
-    <button class="testuale" type="button" id="consigliata"></button>
-    <p class="nota">Colore indicativo.</p>
+<section class="menu" id="menu" aria-labelledby="t4">
+  <h2 id="t4">Il menu</h2>
+  <div class="voci">
+<section><h3>Per iniziare</h3><ul><li><strong>Tartare al coltello</strong><span>13&nbsp;€</span><p>Senape, capperi, tuorlo</p></li><li><strong>Midollo alla brace</strong><span>9&nbsp;€</span><p>Pane tostato, prezzemolo</p></li><li><strong>Provola affumicata</strong><span>8&nbsp;€</span><p>Scaldata sulla griglia</p></li></ul></section>
+<section><h3>Dalla brace</h3><ul><li><strong>Tagliata di manzo</strong><span>19&nbsp;€</span><p>Rucola e sale grosso</p></li><li><strong>Costine di maiale</strong><span>16&nbsp;€</span><p>Laccate con miele e aceto</p></li><li><strong>Salsiccia a punta di coltello</strong><span>14&nbsp;€</span><p>Con friarielli</p></li></ul></section>
+<section><h3>Contorni</h3><ul><li><strong>Patate alla brace</strong><span>6&nbsp;€</span><p>Burro e prezzemolo</p></li><li><strong>Verdure alla griglia</strong><span>6&nbsp;€</span><p>Zucchine, melanzane, peperoni</p></li><li><strong>Insalata mista</strong><span>5&nbsp;€</span></li></ul></section>
+<section><h3>Dolci</h3><ul><li><strong>Crema bruciata</strong><span>7&nbsp;€</span><p>Vaniglia e zucchero di canna</p></li><li><strong>Ananas alla griglia</strong><span>7&nbsp;€</span><p>Rum e pepe</p></li></ul></section>
   </div>
+  <p class="nota">Coperto 2,50 €. Per allergie e intolleranze chiedi al personale di sala.</p>
 </section>
 
-<section class="sala" aria-labelledby="t11">
+<section class="sala" id="locale" aria-labelledby="t5">
   <img src="foto/sala.webp" srcset="foto/sala-m.webp 1000w, foto/sala.webp 1920w" sizes="100vw" alt="La sala la sera, con le lampade basse e un cameriere in fondo" width="1920" height="1280" loading="lazy">
-  <div><h2 id="t11">Quaranta posti e un fuoco solo</h2><p>Per questo le bistecche escono poche alla volta. Nel frattempo c’è il vino.</p></div>
+  <div><h2 id="t5">Luci basse, tavoli di legno, vino rosso</h2></div>
 </section>
 
-<div class="carta-paglia">
-  <section class="quanta" id="quanta" aria-labelledby="t5">
-    <div class="quanta-testo"><h2 id="t5">Quanta ne serve?</h2><p>Il peso è a crudo, con l’osso. Dicci quanti siete e facciamo la spesa.</p></div>
-    <div class="bilancia">
-      <div class="comandi">
-        <div class="campo"><span id="l-pers">Persone</span><div class="passo" role="group" aria-labelledby="l-pers"><button type="button" data-passo="-1" aria-label="Una persona in meno">−</button><output id="persone">4</output><button type="button" data-passo="1" aria-label="Una persona in più">+</button></div></div>
-        <fieldset class="campo fame"><legend>Fame</legend><label><input type="radio" name="fame" value="350"><span>Poca</span></label><label><input type="radio" name="fame" value="500" checked><span>Giusta</span></label><label><input type="radio" name="fame" value="700"><span>Tanta</span></label></fieldset>
-      </div>
-      <div class="scontrino" aria-live="polite"><p class="kg" id="kg"></p><ul id="spesa"></ul><p id="spesa-tot"></p></div>
-    </div>
-  </section>
-
-  <section class="serata" aria-labelledby="t6">
-    <h2 id="t6">Il calore della griglia in una serata</h2>
-    <svg id="curva" viewBox="0 0 1200 430" role="img" aria-label="Alle 17 si accende, alle 18 la fiamma tocca 520 gradi, dalle 19:30 alle 22 la brace resta attorno a 300 gradi, a mezzanotte è cenere a 90 gradi."></svg>
-    <p>Valori di esempio. Le bistecche vanno tra le 19:30 e le 22, le verdure dopo, sotto la cenere.</p>
-  </section>
-
-  <section class="carta" id="carta" aria-labelledby="t7">
-    <div class="carta-lato"><h2 id="t7">Il resto della carta</h2><img src="foto/patate-m.webp" alt="Patate arrostite con prezzemolo" width="1000" height="635" loading="lazy"></div><div id="voci"></div>
-    <p class="allergie">Allergie o celiachia? Diccelo quando prenoti: la griglia è una sola per tutti i piatti.</p>
-  </section>
-</div>
-
-<section class="prenota" id="prenota" aria-labelledby="t8">
-  <video class="fiamma" muted loop playsinline preload="none" aria-hidden="true" data-video><source src="video/fiamma.mp4" type="video/mp4"></video>
-  <div><h2 id="t8">Tieni caldo un posto</h2><p id="riassunto"></p></div>
-  <form id="modulo" novalidate>
-    <div class="campo"><label for="data">Giorno</label><input id="data" type="date" required></div>
-    <div class="campo"><label for="orario">Ora</label><select id="orario"></select></div>
-    <div class="campo largo"><label for="nome">Nome</label><input id="nome" type="text" autocomplete="off" required aria-describedby="err"><span id="err" class="errore"></span></div>
-    <button class="bottone largo" type="submit">Prova la prenotazione</button>
-    <p class="nota largo">Demo: non inviamo e non salviamo nulla.</p>
-  </form>
-  <div class="conferma" id="conferma" tabindex="-1" hidden></div>
+<section class="prenota" id="prenota" aria-labelledby="t6">
+  <div><h2 id="t6">Prenota un tavolo</h2><p>Per più di dieci persone chiamaci: 081&nbsp;000&nbsp;0000.</p></div>
+  <div><form id="modulo" novalidate>
+      <div class="campo"><label for="persone">Persone</label><select id="persone" name="persone"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+      <div class="campo"><label for="giorno">Giorno</label><input id="giorno" name="giorno" type="date" required aria-describedby="errore"></div>
+      <div class="campo"><label for="ora">Ora</label><select id="ora" name="ora"><option>19:30</option><option>20:00</option><option selected>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></div>
+      <div class="campo largo"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="errore"></div>
+      <p class="errore largo" id="errore" role="alert"></p>
+      <button class="bottone largo" type="submit">Prenota il tavolo</button>
+      <p class="nota largo">Sito dimostrativo: la richiesta non viene inviata.</p>
+    </form>
+    <div id="fatto" tabindex="-1" hidden><h3>Ti aspettiamo</h3><p id="riepilogo"></p><p class="nota">Prova riuscita. Nessuna prenotazione vera è stata inviata.</p><button class="testuale" id="cambia" type="button">Cambia prenotazione</button></div></div>
 </section>
 
-<section class="domande" aria-labelledby="t9">
-  <h2 id="t9">Prima di venire</h2>
-  <div>
-    <details><summary>Il prezzo al chilo comprende l’osso?</summary><p>Sì, si pesa il pezzo crudo e intero. Te lo mostriamo prima di metterlo sul fuoco.</p></details>
-    <details><summary>Quanto si aspetta?</summary><p>Una fiorentina sta sulla griglia una ventina di minuti, poi riposa. Le costine sono già pronte e si finiscono sul momento.</p></details>
-    <details><summary>C’è qualcosa per chi non mangia carne?</summary><p>Provola, verza, patate sotto la cenere, cipolla bruciata. Escono dalla stessa griglia della carne.</p></details>
-    <details><summary>I vestiti sapranno di fumo?</summary><p>Un po’, se siedi al bancone davanti al fuoco. La sala in fondo ha un’aspirazione separata.</p></details>
-  </div>
-</section>
-
-<section class="dove" id="dove" aria-labelledby="t10">
-  <h2 id="t10">Via della Legna 7, Napoli</h2>
-  <p>Aperti la sera, dalle 19:30 alle 24. Martedì chiuso.<br>Telefono 081 000 0000</p>
+<section class="dove" id="dove" aria-labelledby="t7">
+  <h2 id="t7">Dove siamo</h2><p>Via della Legna 7, Napoli<br>081&nbsp;000&nbsp;0000</p><dl class="orari"><div><dt>Martedì</dt><dd>chiuso</dd></div><div><dt>Tutti gli altri giorni</dt><dd>19:30–24:00</dd></div></dl>
 </section>
 </main>
-<footer><p>Sito dimostrativo. Braceria, indirizzo, prezzi e recapiti sono inventati. Foto e video veri da <a href="https://www.pexels.com/">Pexels</a>, con i <a href="CREDITI.md">crediti</a>.</p><a class="testuale" href="#apertura">Torna all’inizio</a></footer>
+<footer><p class="marchio">Tizzone</p><p>Sito dimostrativo: la braceria, la sua storia, i prezzi e i recapiti sono inventati. Foto e video da <a href="https://www.pexels.com/">Pexels</a>, <a href="https://github.com/Ivandragon003/tizzone/blob/main/CREDITI.md">crediti</a>.</p></footer>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

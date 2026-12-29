@@ -12,11 +12,7 @@ Non ritraggono il ristorante di questo sito, che è inventato. Alcune foto sono 
 | foto: picanha | https://www.pexels.com/photo/13848343/ |
 | foto: costine | https://www.pexels.com/photo/8250702/ |
 | foto: sala | https://www.pexels.com/photo/39604990/ |
-| foto: cottura | https://www.pexels.com/photo/29306152/ |
-| foto: patate | https://www.pexels.com/photo/27961865/ |
+| foto: griglia | https://www.pexels.com/photo/36682990/ |
 | video: apertura | https://www.pexels.com/video/8523032/ |
 | video: apertura | https://www.pexels.com/video/8523312/ |
-| video: apertura e brace | https://www.pexels.com/video/5588616/ |
-| video: fiamma | https://www.pexels.com/video/4315396/ |
-
-Nella parte sulla cottura il colore dell’interno della carne è modificato al computer.
+| video: apertura | https://www.pexels.com/video/5588616/ |
