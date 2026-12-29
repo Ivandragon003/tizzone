@@ -18,10 +18,11 @@ function mostraVideo(si) {
   guarda.setAttribute('aria-pressed', si); guarda.textContent = si ? 'Torna al 3D' : 'Guarda il video sulla brace'; filmato.classList.toggle('visibile', si); $('#tagli').classList.toggle('in-video', si);
   if (si) { const src = `video/${taglio}.mp4`; if (!video.src.endsWith(src)) { video.poster = `img/${taglio}.webp`; video.src = src; } video.play().catch(() => {}); } else video.pause();
 }
+function fotoFerma() { $('#fermo-tel')?.remove(); $('#fermo').src = `img/${taglio}.webp`; }
 function scegli(n) {
   taglio = n; const t = TAGLI[n]; $('#taglio-testo').textContent = t.testo; $('#taglio-prezzo').textContent = `${euro(t.peso * t.kg)}`;
   $('#taglio-dati').textContent = `${num(t.peso)} kg a ${t.kg} € al chilo, per ${t.persone}`;
-  $('#fermo').src = `img/${n}.webp`; guarda.hidden = !t.video; if (!t.video && filmato.classList.contains('visibile')) mostraVideo(false); scena?.scegli(n); if (filmato.classList.contains('visibile')) mostraVideo(true); consiglio();
+  if ($('#fuoco').classList.contains('senza3d')) fotoFerma(); guarda.hidden = !t.video; if (!t.video && filmato.classList.contains('visibile')) mostraVideo(false); scena?.scegli(n); if (filmato.classList.contains('visibile')) mostraVideo(true); consiglio();
 }
 $('#scelta').append(...Object.entries(TAGLI).map(([k, t], i) => { const r = el('input', { type: 'radio', name: 'taglio', value: k, checked: !i }); r.addEventListener('change', () => scegli(k)); return el('label', {}, r, el('span', { textContent: t.nome })); }));
 guarda.addEventListener('click', () => mostraVideo(guarda.getAttribute('aria-pressed') !== 'true'));
@@ -60,7 +61,7 @@ for (const p of $$('.presa')) {
     scena = await creaScena($('#scena'), { fermo, avanza: (k) => { carico.textContent = `Accendo la brace, ${Math.round(k * 100)}%`; } });
     scena.scegli(taglio); scena.cuore(+cuore.value); scorri(); scena.salta(); $('#fuoco').classList.add('viva'); carico.textContent = '';
     new IntersectionObserver(([e]) => scena.accendi(e.isIntersecting)).observe($('#fuoco')); window.__scena = scena;
-  } catch (e) { console.warn('3D non disponibile:', e.message); carico.textContent = 'Il 3D non parte su questo dispositivo: vedi le immagini.'; $('#fuoco').classList.add('senza3d'); }
+  } catch (e) { console.warn('3D non disponibile:', e.message); carico.textContent = 'Il 3D non parte su questo dispositivo: vedi le immagini.'; $('#fuoco').classList.add('senza3d'); fotoFerma(); }
 })();
 
 /* ---------- quanta ne serve ---------- */

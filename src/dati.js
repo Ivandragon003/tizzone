@@ -1,7 +1,7 @@
 // Tutto inventato: nomi, prezzi e pesi si cambiano qui.
 export const TAGLI = {
   tomahawk: { video: true, nome: 'Tomahawk', peso: 1.2, kg: 58, persone: '2–3 persone', cottura: 54, testo: 'Costata con l’osso intero, lungo trenta centimetri. Il grasso attorno all’occhio si scioglie per primo e bagna la carne.', minuti: 24 },
-  fiorentina: { nome: 'Fiorentina', peso: 1.1, kg: 62, persone: '2–3 persone', cottura: 50, testo: 'Da una parte dell’osso c’è il controfiletto, dall’altra il filetto. Resta in piedi sull’osso gli ultimi minuti.', minuti: 20 },
+  fiorentina: { video: true, nome: 'Fiorentina', peso: 1.1, kg: 62, persone: '2–3 persone', cottura: 50, testo: 'Da una parte dell’osso c’è il controfiletto, dall’altra il filetto. Resta in piedi sull’osso gli ultimi minuti.', minuti: 20 },
   picanha: { nome: 'Picanha', peso: .9, kg: 42, persone: '2 persone', cottura: 56, testo: 'Il grasso si incide a rombi e va giù per primo. Arriva a tavola tagliata a fette spesse, contro fibra.', minuti: 28 },
   costine: { nome: 'Costine', peso: .8, kg: 26, persone: '2 persone', cottura: 88, testo: 'Di maiale, quattro ore lontano dalla fiamma e dieci minuti sopra. Si laccano alla fine con miele e aceto.', minuti: 250 },
 };
