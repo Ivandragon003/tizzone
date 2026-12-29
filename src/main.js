@@ -4,7 +4,8 @@ const el = (t, p = {}, ...f) => { const n = Object.assign(document.createElement
 const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const euro = (n) => new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' }).format(n);
 const num = (n) => n.toLocaleString('it-IT', { maximumFractionDigits: 1 });
-let scena = null, taglio = 'tomahawk';
+let brucia = null, taglio = 'tomahawk';
+const stretto = matchMedia('(max-width: 819px)');
 
 /* ---------- navigazione ---------- */
 const apri = $('.apri-nav'), nav = $('#nav'), chiudi = () => { nav.classList.remove('aperta'); apri.setAttribute('aria-expanded', 'false'); };
@@ -12,57 +13,35 @@ apri.addEventListener('click', () => apri.setAttribute('aria-expanded', nav.clas
 nav.addEventListener('click', (e) => e.target.closest('a') && chiudi());
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aperta')) { chiudi(); apri.focus(); } });
 
-/* ---------- tagli ---------- */
-const video = $('#video'), filmato = $('#filmato'), guarda = $('#guarda');
-function mostraVideo(si) {
-  guarda.setAttribute('aria-pressed', si); guarda.textContent = si ? 'Torna al 3D' : 'Guarda il video sulla brace'; filmato.classList.toggle('visibile', si); $('#tagli').classList.toggle('in-video', si);
-  if (si) { const src = `video/${taglio}.mp4`; if (!video.src.endsWith(src)) { video.poster = `img/${taglio}.webp`; video.src = src; } video.play().catch(() => {}); } else video.pause();
-}
-function fotoFerma() { $('#fermo-tel')?.remove(); $('#fermo').src = `img/${taglio}.webp`; }
+/* ---------- video: partono solo quando si vedono ---------- */
+if (fermo) $$('[data-video]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+else { const occhio = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { rootMargin: '15% 0px' }); $$('[data-video]').forEach((v) => occhio.observe(v)); }
+
+/* ---------- tagli: una foto brucia e lascia il posto all'altra ---------- */
+const fotoDi = (n) => { const i = +stretto.matches, t = TAGLI[n]; return [`foto/${t.foto[i]}${stretto.matches ? '-m' : ''}.webp`, t.fuoco[i]]; };
 function scegli(n) {
-  taglio = n; const t = TAGLI[n]; $('#taglio-testo').textContent = t.testo; $('#taglio-prezzo').textContent = `${euro(t.peso * t.kg)}`;
+  taglio = n; const t = TAGLI[n]; $('#taglio-testo').textContent = t.testo; $('#taglio-prezzo').textContent = euro(t.peso * t.kg);
   $('#taglio-dati').textContent = `${num(t.peso)} kg a ${t.kg} € al chilo, per ${t.persone}`;
-  if ($('#fuoco').classList.contains('senza3d')) fotoFerma(); guarda.hidden = !t.video; if (!t.video && filmato.classList.contains('visibile')) mostraVideo(false); scena?.scegli(n); if (filmato.classList.contains('visibile')) mostraVideo(true); consiglio();
+  if (brucia) brucia.mostra(...fotoDi(n)); else { $('#fermo-tel').srcset = `foto/${t.foto[1]}-m.webp`; $('#fermo').src = `foto/${t.foto[0]}.webp`; } consiglio();
 }
 $('#scelta').append(...Object.entries(TAGLI).map(([k, t], i) => { const r = el('input', { type: 'radio', name: 'taglio', value: k, checked: !i }); r.addEventListener('change', () => scegli(k)); return el('label', {}, r, el('span', { textContent: t.nome })); }));
-guarda.addEventListener('click', () => mostraVideo(guarda.getAttribute('aria-pressed') !== 'true'));
-new IntersectionObserver(([e]) => { if (!e.isIntersecting && filmato.classList.contains('visibile')) mostraVideo(false); }, { threshold: .15 }).observe($('#tagli'));
-$('#soffia').addEventListener('click', () => scena?.soffia());
+new IntersectionObserver(async ([e], oss) => {
+  if (!e.isIntersecting) return; oss.disconnect();
+  try {
+    const { creaBrucia } = await import('./brucia.js'); const b = creaBrucia($('#fuoco'), { fermo }); await b.mostra(...fotoDi(taglio)); brucia = b; b.accendi(true); $('#tagli').classList.add('viva'); window.__brucia = b;
+    new IntersectionObserver(([x]) => b.accendi(x.isIntersecting)).observe($('#tagli')); stretto.addEventListener('change', () => b.mostra(...fotoDi(taglio))); for (const n of Object.keys(TAGLI)) await b.prepara(...fotoDi(n));
+  } catch (x) { console.warn('Effetto non disponibile:', x.message); }
+}, { rootMargin: '60%' }).observe($('#tagli'));
 
 /* ---------- cottura ---------- */
-const cuore = $('#cuore');
+const cuore = $('#cuore'), sfuma = (a, b, v) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 function cuoci() {
   const t = +cuore.value, c = COTTURE.find((x) => t <= x.t); $('#gradi').textContent = `${t}°`; $('#cottura-nome').textContent = c.nome; $('#cottura-testo').textContent = c.testo;
-  cuore.setAttribute('aria-valuetext', `${t} gradi, ${c.nome}`); cuore.style.setProperty('--p', `${(t - 44) / 30 * 100}%`); scena?.cuore(t);
+  $('#c-sangue').style.opacity = 1 - sfuma(48, 59, t); $('#c-ben').style.opacity = sfuma(60, 70, t); cuore.setAttribute('aria-valuetext', `${t} gradi, ${c.nome}`);
 }
-function consiglio() { const t = TAGLI[taglio], b = $('#consigliata'); b.hidden = t.cottura > 74; b.textContent = `Per ${taglio === 'tomahawk' ? 'il tomahawk' : `la ${taglio}`} consigliamo ${t.cottura}°`; }
+function consiglio() { const t = TAGLI[taglio], b = $('#consigliata'); b.hidden = t.cottura > 72; b.textContent = `Per ${taglio === 'tomahawk' ? 'il tomahawk' : `la ${taglio}`} consigliamo ${t.cottura}°`; }
 $('#consigliata').addEventListener('click', () => { cuore.value = TAGLI[taglio].cottura; cuoci(); }); cuore.addEventListener('input', cuoci);
 scegli('tomahawk'); cuoci();
-
-/* ---------- la scena segue lo scroll ---------- */
-const scene = ['apertura', 'brace', 'tagli', 'cottura'].map((i) => $('#' + i));
-function scorri() {
-  const y = scrollY, cime = scene.map((s) => s.offsetTop); let i = 0; while (i < 2 && y >= cime[i + 1]) i++;
-  const k = Math.min(1, Math.max(0, (y - cime[i]) / (cime[i + 1] - cime[i]))); scena?.scorri(i + Math.min(1, Math.max(0, (k - .12) / .76)));
-}
-addEventListener('scroll', scorri, { passive: true }); addEventListener('resize', scorri);
-if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', (e) => scena?.mouse(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
-for (const p of $$('.presa')) {
-  let x = 0, y = 0, su = false; // sul telefono il gesto verticale resta allo scroll (touch-action: pan-y)
-  p.addEventListener('pointerdown', (e) => { su = true; x = e.clientX; y = e.clientY; p.setPointerCapture(e.pointerId); scena?.prendi(); document.body.classList.add('girata'); });
-  p.addEventListener('pointermove', (e) => { if (!su) return; scena?.muovi(e.clientX - x, e.pointerType === 'touch' ? 0 : e.clientY - y); x = e.clientX; y = e.clientY; });
-  for (const f of ['pointerup', 'pointercancel']) p.addEventListener(f, () => { su = false; scena?.lascia(); });
-  p.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-30, 0], ArrowRight: [30, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key]; if (d) { e.preventDefault(); scena?.muovi(...d); } });
-}
-(async () => {
-  const carico = $('#carico');
-  try {
-    const { creaScena } = await import('./scena.js');
-    scena = await creaScena($('#scena'), { fermo, avanza: (k) => { carico.textContent = `Accendo la brace, ${Math.round(k * 100)}%`; } });
-    scena.scegli(taglio); scena.cuore(+cuore.value); scorri(); scena.salta(); $('#fuoco').classList.add('viva'); carico.textContent = '';
-    new IntersectionObserver(([e]) => scena.accendi(e.isIntersecting)).observe($('#fuoco')); window.__scena = scena;
-  } catch (e) { console.warn('3D non disponibile:', e.message); carico.textContent = 'Il 3D non parte su questo dispositivo: vedi le immagini.'; $('#fuoco').classList.add('senza3d'); fotoFerma(); }
-})();
 
 /* ---------- quanta ne serve ---------- */
 let persone = 4, ordine = '';

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tizzone, braceria con griglia a vista</title>
-<meta name="description" content="Gira i tagli in 3D, scegli la cottura e prenota. Sito dimostrativo: la braceria è inventata.">
+<meta name="description" content="Tagli, cotture e prenotazione. Sito dimostrativo: la braceria è inventata.">
 <meta name="theme-color" content="#0b0705">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Tizzone, braceria con griglia a vista">
-<meta property="og:description" content="Gira i tagli in 3D e scegli la cottura. Sito dimostrativo.">
-<meta property="og:image" content="img/tomahawk.webp">
+<meta property="og:description" content="Scegli il taglio e la cottura. Sito dimostrativo.">
+<meta property="og:image" content="foto/tomahawk-m.webp">
 <link rel="icon" href="img/icona.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
@@ -25,50 +25,49 @@
 </header>
 
 <main>
-<div class="fuoco" id="fuoco">
-  <div class="palco" aria-hidden="true"><picture><source id="fermo-tel" media="(max-width: 819px)" srcset="img/apertura-tel.webp"><img id="fermo" src="img/apertura.webp" alt="" width="1440" height="900" fetchpriority="high"></picture><canvas id="scena"></canvas></div>
+<section class="scena apertura" id="apertura" aria-labelledby="t1">
+  <video class="fondo" autoplay muted loop playsinline poster="foto/apertura.webp" aria-hidden="true" data-video><source src="video/apertura.mp4" type="video/mp4"></video>
+  <div class="testo">
+    <h1 id="t1">Bistecche su brace di&nbsp;quercia</h1>
+    <p>Scegli il taglio al banco, lo pesiamo davanti a te e va sul fuoco.</p>
+    <a class="bottone" href="#tagli">Guarda i tagli</a>
+  </div>
+</section>
 
-  <section class="scena apertura" id="apertura" aria-labelledby="t1">
-    <div class="testo">
-      <h1 id="t1">Scegli il taglio, poi la cottura</h1>
-      <p>Braceria con griglia a vista. Qui giri la carne in 3D prima di ordinarla.</p>
-      <a class="bottone" href="#tagli">Guarda i tagli</a>
-    </div>
-    <p class="carico" id="carico" role="status">Accendo la brace</p>
-  </section>
+<section class="scena tagli" id="tagli" aria-labelledby="t3">
+  <div class="fondo" aria-hidden="true"><picture><source id="fermo-tel" media="(max-width: 819px)" srcset="foto/tomahawk-v-m.webp"><img id="fermo" src="foto/tomahawk.webp" alt="" loading="lazy"></picture><canvas id="fuoco"></canvas></div>
+  <div class="testo">
+    <h2 id="t3" class="nascosto">I tagli</h2>
+    <div class="scelta" role="radiogroup" aria-label="Taglio" id="scelta"></div>
+    <div class="scheda" aria-live="polite"><p id="taglio-testo"></p><p class="prezzo" id="taglio-prezzo"></p><p id="taglio-dati"></p></div>
+  </div>
+</section>
 
-  <section class="scena brace" id="brace" aria-labelledby="t2">
-    <div class="testo">
-      <h2 id="t2">Si cuoce quando la fiamma è finita</h2>
-      <p>La quercia brucia dalle cinque del pomeriggio. Alle otto resta la brace: è quella che fa la crosta senza bruciare il grasso.</p>
-      <button class="bottone vuoto" type="button" id="soffia">Soffia sulla brace</button>
-    </div>
-  </section>
+<section class="scena brace" id="brace" aria-labelledby="t2">
+  <video class="fondo" muted loop playsinline preload="none" aria-hidden="true" data-video><source src="video/brace.mp4" type="video/mp4"></video>
+  <div class="testo">
+    <h2 id="t2">Si cuoce quando la fiamma è finita</h2>
+    <p>La quercia brucia dalle cinque del pomeriggio. Alle otto resta la brace: è quella che fa la crosta senza bruciare il grasso.</p>
+  </div>
+</section>
 
-  <section class="scena tagli" id="tagli" aria-labelledby="t3">
-    <div class="filmato" id="filmato" aria-hidden="true"><video id="video" muted loop playsinline preload="none"></video></div>
-    <div class="presa" id="presa-tagli" tabindex="0" role="img" aria-label="Taglio in 3D. Trascina o usa le frecce per girarlo."></div>
-    <div class="testo">
-      <h2 id="t3" class="nascosto">I tagli</h2>
-      <div class="scelta" role="radiogroup" aria-label="Taglio" id="scelta"></div>
-      <div class="scheda" aria-live="polite"><p id="taglio-testo"></p><p class="prezzo" id="taglio-prezzo"></p><p id="taglio-dati"></p></div>
-      <button class="bottone vuoto" type="button" id="guarda" aria-pressed="false">Guarda il video sulla brace</button>
-    </div>
-    <p class="aiuto">Trascina la carne per girarla</p>
-  </section>
+<section class="cottura" id="cottura" aria-labelledby="t4">
+  <div class="fetta"><img src="foto/cottura-media.webp" alt="Tomahawk tagliato a fette su un tagliere di legno" width="1600" height="1200" loading="lazy"><img id="c-sangue" src="foto/cottura-sangue.webp" alt="" width="1600" height="1200" loading="lazy"><img id="c-ben" src="foto/cottura-ben.webp" alt="" width="1600" height="1200" loading="lazy"></div>
+  <div class="testo">
+    <h2 id="t4">Come la vuoi dentro?</h2>
+    <p class="gradi"><output id="gradi" for="cuore">56°</output> <span id="cottura-nome">Media al sangue</span></p>
+    <label for="cuore">Temperatura al cuore</label>
+    <input id="cuore" type="range" min="46" max="72" step="1" value="56">
+    <p id="cottura-testo"></p>
+    <button class="testuale" type="button" id="consigliata"></button>
+    <p class="nota">Colore indicativo.</p>
+  </div>
+</section>
 
-  <section class="scena cottura" id="cottura" aria-labelledby="t4">
-    <div class="presa" id="presa-cottura" tabindex="0" role="img" aria-label="Fetta in sezione. Il colore dell’interno segue la temperatura scelta."></div>
-    <div class="testo">
-      <h2 id="t4">Come la vuoi dentro?</h2>
-      <p class="gradi"><output id="gradi" for="cuore">54°</output> <span id="cottura-nome">Media al sangue</span></p>
-      <label for="cuore">Temperatura al cuore</label>
-      <input id="cuore" type="range" min="44" max="74" step="1" value="54">
-      <p id="cottura-testo"></p>
-      <button class="testuale" type="button" id="consigliata"></button>
-    </div>
-  </section>
-</div>
+<section class="sala" aria-labelledby="t11">
+  <img src="foto/sala.webp" srcset="foto/sala-m.webp 1000w, foto/sala.webp 1920w" sizes="100vw" alt="La sala la sera, con le lampade basse e un cameriere in fondo" width="1920" height="1280" loading="lazy">
+  <div><h2 id="t11">Quaranta posti e un fuoco solo</h2><p>Per questo le bistecche escono poche alla volta. Nel frattempo c’è il vino.</p></div>
+</section>
 
 <div class="carta-paglia">
   <section class="quanta" id="quanta" aria-labelledby="t5">
@@ -89,12 +88,13 @@
   </section>
 
   <section class="carta" id="carta" aria-labelledby="t7">
-    <h2 id="t7">Il resto della carta</h2><div id="voci"></div>
+    <div class="carta-lato"><h2 id="t7">Il resto della carta</h2><img src="foto/patate-m.webp" alt="Patate arrostite con prezzemolo" width="1000" height="635" loading="lazy"></div><div id="voci"></div>
     <p class="allergie">Allergie o celiachia? Diccelo quando prenoti: la griglia è una sola per tutti i piatti.</p>
   </section>
 </div>
 
 <section class="prenota" id="prenota" aria-labelledby="t8">
+  <video class="fiamma" muted loop playsinline preload="none" aria-hidden="true" data-video><source src="video/fiamma.mp4" type="video/mp4"></video>
   <div><h2 id="t8">Tieni caldo un posto</h2><p id="riassunto"></p></div>
   <form id="modulo" novalidate>
     <div class="campo"><label for="data">Giorno</label><input id="data" type="date" required></div>
@@ -121,7 +121,7 @@
   <p>Aperti la sera, dalle 19:30 alle 24. Martedì chiuso.<br>Telefono 081 000 0000</p>
 </section>
 </main>
-<footer><p>Sito dimostrativo. Braceria, indirizzo, prezzi e recapiti sono inventati. Carne, brace e video sono modelli 3D fatti con Blender.</p><a class="testuale" href="#apertura">Torna alla griglia</a></footer>
+<footer><p>Sito dimostrativo. Braceria, indirizzo, prezzi e recapiti sono inventati. Foto e video veri da <a href="https://www.pexels.com/">Pexels</a>, con i <a href="CREDITI.md">crediti</a>.</p><a class="testuale" href="#apertura">Torna all’inizio</a></footer>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

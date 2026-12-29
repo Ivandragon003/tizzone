@@ -1,3 +1,11 @@
 node_modules/
-js/scena-*
-blender/*.blend*
+blender/
+modelli/
+js/scena*
+img/*.webp
+video/tomahawk.mp4
+video/fiorentina.mp4
+foto/cruda*
+foto/griglia*
+foto/taglio*
+foto/tagliata*
