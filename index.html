@@ -12,7 +12,8 @@
 <meta property="og:image" content="foto/tomahawk-m.webp">
 <link rel="icon" href="img/icona.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("gs")</script>
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <a class="salta" href="#menu">Vai al menu</a>
@@ -34,7 +35,7 @@
 </section>
 
 <section class="storia" aria-labelledby="t3">
-  <img src="foto/griglia.webp" srcset="foto/griglia-m.webp 1000w, foto/griglia.webp 1920w" sizes="(max-width: 819px) 100vw, 50vw" alt="Bistecche che fumano sulla griglia" width="1920" height="2400" loading="lazy">
+  <figure class="tenda"><img src="foto/griglia.webp" srcset="foto/griglia-m.webp 1000w, foto/griglia.webp 1920w" sizes="(max-width: 819px) 100vw, 50vw" alt="Bistecche che fumano sulla griglia" width="1920" height="2400" loading="lazy"></figure>
   <div><h2 id="t3">Il fuoco lo accende Peppe, alle cinque</h2><p>Peppe Esposito ha fatto il macellaio per vent’anni, poi ha comprato una griglia. Sceglie i pezzi, li lascia frollare un mese e li cuoce solo sulla brace di quercia.</p></div>
 </section>
 
@@ -73,6 +74,8 @@
 </section>
 </main>
 <footer><p class="marchio">Tizzone</p><p>Sito dimostrativo: la braceria, la sua storia, i prezzi e i recapiti sono inventati. Foto e video da <a href="https://www.pexels.com/">Pexels</a>, <a href="https://github.com/Ivandragon003/tizzone/blob/main/CREDITI.md">crediti</a>.</p></footer>
-<script type="module" src="js/main.js"></script>
+<script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script><script defer src="vendor/SplitText.min.js"></script><script defer src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js?v=5"></script>
+<script type="module" src="js/moto.js?v=5"></script>
 </body>
 </html>
